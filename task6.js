@@ -57,4 +57,15 @@ async function processLargeFile(fileName) {
   console.log('max:', max);
 }
 
-module.exports = { createDemoFile };
+async function main() {
+  const fileName = 'data.txt';
+  const count = 10000;
+  await createDemoFile(fileName, count);
+  await processLargeFile(fileName);
+}
+
+if (require.main === module) {
+  main();
+}
+
+module.exports = { createDemoFile, processLargeFile };
